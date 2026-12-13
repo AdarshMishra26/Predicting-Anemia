@@ -17,8 +17,8 @@
     "react-dom": "^18.3.1",
     "react-loader-spinner": "^6.1.6",
     "react-lottie": "^1.2.4",
-    "react-router-dom": "^6.23.0",
-    "react-scripts": "^3.0.1",
+    "react-router-dom": "^7.18.7",
+    "react-scripts": "^5.0.1",
     "react-spring": "^9.7.3",
     "web-vitals": "^2.1.4"
   },
@@ -47,6 +47,23 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-optional-chaining": "^7.21.0"
+    "@babel/plugin-proposal-optional-chaining": "^7.21.0",
+    "ajv": "^8.20.0"
+  },
+  "overrides": {
+    "nth-check": "^2.1.1",
+    "postcss": "^8.5.23",
+    "svgo": "^2.8.0",
+    "underscore": "^1.13.8",
+    "jsonpath": "^1.1.1",
+    "bfj": "^9.1.2",
+    "webpack-dev-server": "^5.2.1",
+    "serialize-javascript": "^7.1.5",
+    "braces": "^3.0.3",
+    "ws": "^8.18.0",
+    "form-data": "^4.0.4",
+    "decode-uri-component": "^0.4.1",
+    "css": "^3.0.0",
+    "websocket-driver": "^0.8.3"
   }
 }

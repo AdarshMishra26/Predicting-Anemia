@@ -1,1 +1,7 @@
 *node_modules/*
+# secrets / local config
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
