@@ -1,3 +1,6 @@
+import os
+from django.conf import settings
+JWT_SECRET = os.environ.get("JWT_SECRET") or settings.SECRET_KEY
 from django.core.files.base import ContentFile
 from django.http import JsonResponse
 from rest_framework.parsers import MultiPartParser, FormParser
@@ -51,7 +54,7 @@ class ImagePredictionView(APIView):
 
             # Extract user information from the JWT token
             token = request.headers.get('Authorization').split(' ')[1]
-            decoded_token = jwt.decode(token, "secret", algorithms=["HS256"])
+            decoded_token = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
             email = decoded_token["email"]
             user = get_user_model().objects.get(email=email)
 
@@ -77,7 +80,7 @@ class PredictionHistoryView(APIView):
         try:
             # Extract email from JWT token
             token = request.headers.get('Authorization').split(' ')[1]
-            decoded_token = jwt.decode(token, "secret", algorithms=["HS256"])
+            decoded_token = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
             email = decoded_token["email"]
             
             # Get user based on email
@@ -113,7 +116,7 @@ class SignInView(APIView):
             email = request.data.get('email')
             password = request.data.get('password')
 
-            encoded = jwt.encode({"email":email}, "secret", algorithm="HS256")
+            encoded = jwt.encode({"email":email}, JWT_SECRET, algorithm="HS256")
 
             # Authenticating user
             user = authenticate(username=email, password=password)
@@ -162,7 +165,7 @@ class UserProfileView(APIView):
     def get(self, request, *args, **kwargs):
         try:
             print("Headers:", request.headers)  # Add this line to check the headers
-            token =  jwt.decode(request.headers['Authorization'].split(' ')[1], "secret", algorithms=["HS256"])
+            token =  jwt.decode(request.headers['Authorization'].split(' ')[1], JWT_SECRET, algorithms=["HS256"])
             
             # Get the currently authenticated user
             profile = User.objects.filter(email=token["email"]).values()
